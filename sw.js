@@ -1,7 +1,7 @@
 /* Cache the app shell for repeat visits. Account services still need a connection. */
-const CACHE = 'studenthub-shell-ui-1';
+const CACHE = 'studenthub-shell-ui-2';
 const FILES = [
-  './', './index.html', './styles.css?v=ui-1', './dashboard.css?v=ui-1',
+  './', './index.html', './styles.css?v=ui-2', './dashboard.css?v=ui-1',
   './app.js?v=ui-1', './dashboard.js?v=ui-1', './ui.js?v=ui-1',
   './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
