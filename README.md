@@ -1,62 +1,57 @@
 # StudentHub
 
-StudentHub is a responsive academic management app built with HTML, CSS, and vanilla JavaScript. It supports personal courses, grades, GPA planning, attendance, tasks, deadlines, semester history, and a student recap.
+StudentHub helps you keep track of courses, grades, attendance, tasks and deadlines in one workspace.
 
-## Run locally
+## Get started
 
-From the `outputs` folder, start a local server:
+1. Open StudentHub in your browser and select **Continue with Google**.
+2. Open **Settings** to enter your institution, level and current semester.
+3. Choose your grading scale and check the classification cutoffs against your institution's rules.
+4. Open **Courses** to add course codes, credit hours and grades.
+5. Visit **Overview** to see your semester summary.
 
-```sh
-python -m http.server 8000
-```
+## Make the display comfortable
 
-Open `http://localhost:8000`. A local server is required for Supabase authentication, password recovery, notifications, and the service worker. The local demonstration mode can also be opened directly as a file in a modern browser.
+Choose Standard, Large or Extra large under **Text size** on the sign-in screen or in Settings. Your choice is saved in this browser on this device. Settings also lets you switch to dark mode.
 
-## Supabase setup for accounts and device sync
+## Install StudentHub
 
-The app can use Supabase Auth and a private per-student JSON record with row-level security. To enable it:
+Select **Install app** in the banner when you visit StudentHub. You can also select **Install** in Settings. Follow your browser's instructions.
 
-1. Create a Supabase project.
-2. In `config.js`, replace `YOUR_PROJECT_REF` and `YOUR_SUPABASE_ANON_KEY` with the project URL and **publishable/anon** client key. Never put a `service_role` or secret key in browser code.
-3. Run `supabase/schema.sql` in the Supabase SQL Editor.
-4. In Supabase Auth settings, configure the allowed site URL and redirect URLs for the address you use to run StudentHub. For local development, allow `http://localhost:8000`; use your real HTTPS domain when deployed.
-5. Choose the desired email-confirmation policy in Supabase Auth. Password reset emails are sent by Supabase and require its email delivery settings to be configured for production.
-6. Serve the `outputs` folder over HTTPS in production. Browser notifications and secure authentication depend on a secure origin.
+- On supported desktop and Android browsers, an installation prompt or address-bar icon may appear.
+- On iPhone or iPad, open StudentHub in Safari, then select Share → Add to Home Screen.
+- If installation is unavailable, check your browser's menu or try a supported browser. Installation requires HTTPS or localhost.
 
-### Google sign-in
+The banner can be dismissed for the current browser session. The app can save its basic interface for repeat visits, but Google sign-in and cloud sync require an internet connection. Offline access to account records is not guaranteed.
 
-The login and registration screens include a Google sign-in button. To enable it:
+## Track your semester
 
-1. In Google Cloud, create an OAuth client ID for a **Web application**.
-2. Add `https://nanayawbuckmanc95-oss.github.io` as an authorized JavaScript origin.
-3. Add the callback URL shown in Supabase under **Authentication → Sign In / Providers → Google** as an authorized redirect URI in Google Cloud. For this project it should be `https://lwcrqjxrjkjcsstihfwy.supabase.co/auth/v1/callback`.
-4. Enable Google in Supabase and enter the Google client ID and client secret there. Never put the client secret in `config.js` or any browser code.
-5. Keep `https://nanayawbuckmanc95-oss.github.io/Peer-link/` in Supabase's auth redirect allowlist.
+- **Courses** holds your course details and grades. Log attendance for each course as sessions occur.
+- **Tasks** helps you track work and mark it complete.
+- **Deadlines** keeps assignment and exam dates together. Set reminder lead times when adding entries.
+- **GPA planner** helps you explore grade targets.
+- **Progress** lets you save semester results and review your history.
+- **Student Wrapped** creates a recap from your recorded grades, credits and tasks.
 
-The Google button uses the current app URL as the post-login destination, including the `/Peer-link/` path. Supabase's Google provider requires a Google Cloud OAuth client and its callback URI to be configured before sign-in can succeed. See the [Supabase Google sign-in guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+GPA is the sum of each graded course's grade multiplied by its credits, divided by total graded credits. CGPA combines your starting GPA and saved semester results by credit weight. Save each semester once to avoid counting it twice.
 
-The schema restricts student records and device rows to the authenticated owner with row-level security. Realtime updates help keep open devices in sync. Concurrent edits use a version check; if another device saved first, StudentHub reloads the newer record and asks the student to retry the change rather than silently overwriting it.
+## Reminders and backups
 
-Without valid Supabase configuration, StudentHub runs in local demonstration mode. Its local accounts and password reset are stored only in that browser profile. They are not secure server accounts and do not sync or recover across devices. Do not use demo mode for real sensitive academic records.
+In Settings, select **Enable** for browser notifications if you want reminders. Your browser must grant permission. Reminders run while StudentHub is open; this version does not send push notifications when it is closed.
 
-## Reminders and device management
+Use **Export** in Settings to download a JSON backup. You can also review your signed-in devices in Settings.
 
-Deadline/task notifications use the browser Notification API while StudentHub is open. They require notification permission; otherwise, reminders appear in the app while it is open. This build does not include a push delivery service for notifications while the browser is closed.
+## If something isn't working
 
-The device list lets a student remove another registered browser. Revocation is enforced when the app next checks in or receives a realtime update; an offline browser may not learn about revocation until it reconnects. Use Supabase's global sign-out option to invalidate all account sessions.
+- **Google sign-in doesn't open:** Check your internet connection and contact your workspace administrator if the problem continues.
+- **Changes aren't syncing:** Check your connection. If another device saved a newer version, review the refreshed data and retry your change.
+- **Reminders don't appear:** Check browser notification permissions and keep StudentHub open.
+- **Grades look wrong:** Check your course credits, current semester and grading cutoffs in Settings.
 
-## Data and grading
+## Setup for workspace administrators
 
-- GPA is calculated as the sum of grade points multiplied by course credit hours, divided by graded credit hours.
-- CGPA combines the current semester with saved semester history by credit weight. Save each semester once to avoid counting the same semester twice.
-- The 4.0 classification defaults are First Class|4, First Class|3.6, Second Class Upper|3, Second Class Lower|2.5, Third Class|2, Pass|1, and Fail|0. Percentage defaults use A, B+, B, C+, C, D+, D, and F. Review and adjust the cutoffs in Settings to match your institution.
-- Attendance totals use the sessions actually logged, with the semester session limit and warning threshold configurable in Settings. Student Wrapped excludes attendance.
-- JSON export and the Student Wrapped image/PDF actions are initiated by the student in their browser.
+StudentHub is a static HTML, CSS and JavaScript app. Serve this folder over HTTPS for installation and Google sign-in. For local testing, run a static server such as `python -m http.server 8000` in this folder and open `http://localhost:8000`.
 
-## Main files
+The existing `config.js` supplies the Supabase project URL and publishable client key. Google sign-in requires the Google provider to be enabled in Supabase, the Google OAuth callback configured in Google Cloud, and the deployed app URL allowed in Supabase Auth redirect settings. See the [Supabase Google sign-in guide](https://supabase.com/docs/guides/auth/social-login/auth-google).
 
-- `index.html` — app mount point and stylesheet/script loading.
-- `styles.css` — responsive layouts, components, themes, and print styling.
-- `app.js` — rendering, navigation, validation, calculations, forms, charts, local demo persistence, Supabase Auth/sync, reminders, and recap actions.
-- `config.js` — optional Supabase client configuration and support contact.
-- `supabase/schema.sql` — student-owned cloud record/device tables, row-level security, and version-checked save RPC.
+The existing cloud features expect the project's StudentHub database setup. Use your project's existing schema and configuration when deploying. The app files here do not include the database schema.
