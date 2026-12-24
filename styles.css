@@ -331,3 +331,16 @@ body{font-size:calc(14px * var(--text-scale,1))}
 .install-banner{position:sticky;top:0}
 @media(min-width:761px){.sidebar{top:var(--install-height,0px)}}
 @media print{.install-banner,.install-dialog{display:none!important}}
+
+/* Keep the recap colors visible in both themes. */
+.card.wrapped-card,body.dark .card.wrapped-card{
+  background:radial-gradient(circle at 85% 15%,rgba(247,205,139,.48),transparent 28%),
+    linear-gradient(140deg,#5147e8,#232651 70%);
+  color:#fff;
+  border-color:rgba(104,94,237,.35);
+}
+.card.wrapped-card p{color:#e4e1ff}
+@media print{
+  .card.wrapped-card,body.dark .card.wrapped-card{background:#fff;color:#111;border:0}
+  .card.wrapped-card p{color:#333}
+}
